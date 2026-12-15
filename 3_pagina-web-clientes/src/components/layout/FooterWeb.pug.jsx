@@ -146,7 +146,7 @@ export function FooterWeb({ empresa, unidades, onGoHome, onSelectUnit, onViewTra
 
           //- Columna 2: Unidades de Negocio
           .pe-footer__col
-            h4.pe-footer__heading Unidades de Negocio
+            h4.pe-footer__heading Áreas de Tienda
             ul.pe-footer__list
               li
                 button(type="button" onClick=onGoHome) Inicio

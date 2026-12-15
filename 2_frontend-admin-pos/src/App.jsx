@@ -28,7 +28,7 @@ const VIEW_META = {
   web_orders: { title: 'Pedidos Online (Web)', sub: 'Verificación de pago y entrega con prioridad de stock local' },
   clientes: { title: 'Clientes y Fiados', sub: 'Cartera de créditos, límites, bloqueos e historial detallado' },
   productos: { title: 'Productos', sub: 'Catálogo maestro, precios, presentaciones y visibilidad web' },
-  secciones: { title: 'Unidades de Negocio', sub: 'Agrupan categorías y se muestran en el header de la Tienda Web y en la Caja POS' },
+  secciones: { title: 'Áreas de Tienda', sub: 'Departamentos principales que agrupan categorías y aparecen en la Tienda Web y Caja POS' },
   categorias: { title: 'Categorías', sub: 'Organización de productos por familias para POS y Tienda Web' },
   stock: { title: 'Stock y Lotes', sub: 'Existencias, alertas de stock mínimo, vencimientos FEFO y ajustes' },
   ofertas: { title: 'Ofertas y Campañas', sub: 'Promociones individuales o masivas por categoría, unidad o selección múltiple' },
@@ -111,7 +111,7 @@ function MainShell() {
               <div className="sidebar-group-label">Catálogo y Tienda Web</div>
               <div className="sidebar-group-list">
                 <button type="button" className={`sidebar-item ${view === 'secciones' ? 'active' : ''}`} onClick={() => setView('secciones')}>
-                  <span className="sidebar-item-left">🏛️ Unidades de Negocio</span>
+                  <span className="sidebar-item-left">🏪 Áreas de Tienda</span>
                 </button>
                 <button type="button" className={`sidebar-item ${view === 'productos' ? 'active' : ''}`} onClick={() => setView('productos')}>
                   <span className="sidebar-item-left">📦 Productos</span>

@@ -10,7 +10,7 @@ import { Modal } from '../components/common/Modal';
 export function SectionsPage() {
   const { showToast } = useToast();
   const { cargarDatosPos } = usePos();
-  const [unidades, setUnidades] = useState([]);
+  const [areas, setAreas] = useState([]);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [nombre, setNombre] = useState('');
@@ -18,7 +18,7 @@ export function SectionsPage() {
   const cargar = useCallback(async () => {
     try {
       const res = await apiRequest('/secciones?incluir_inactivos=1');
-      setUnidades(res.data || []);
+      setAreas(res.data || []);
     } catch (err) {
       showToast(err.message, 'error');
     }
@@ -45,10 +45,10 @@ export function SectionsPage() {
     try {
       if (editingId) {
         await apiRequest(`/secciones/${editingId}`, { method: 'PUT', body: { nombre } });
-        showToast('Unidad de Negocio actualizada en Categorías, Caja POS y Header de la Web.', 'success');
+        showToast('Área de Tienda actualizada en Categorías, Caja POS y Tienda Web.', 'success');
       } else {
         await apiRequest('/secciones', { method: 'POST', body: { nombre } });
-        showToast('Nueva Unidad de Negocio creada y sincronizada en Categorías, Caja POS y Tienda Web.', 'success');
+        showToast('Nueva Área de Tienda creada. Ahora puedes asignarle categorías en el módulo Categorías.', 'success');
       }
       setModalOpen(false);
       cargar();
@@ -61,7 +61,7 @@ export function SectionsPage() {
   const toggleActivo = async (id) => {
     try {
       await apiRequest(`/secciones/${id}/activo`, { method: 'PATCH' });
-      showToast('Estado de la Unidad de Negocio actualizado.', 'info');
+      showToast('Estado del Área de Tienda actualizado.', 'info');
       cargar();
       cargarDatosPos();
     } catch (err) {
@@ -74,25 +74,25 @@ export function SectionsPage() {
       <div className="card">
         <div className="section-header">
           <div>
-            <h3>Unidades de Negocio ({unidades.length})</h3>
+            <h3>Áreas de Tienda ({areas.length})</h3>
             <p style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)' }}>
-              Agrupan tus categorías y aparecen automáticamente en el menú superior (header) de la Tienda Web y en la Caja POS.
+              Son los departamentos principales de tu bodega (ej. Minimarket, Licorería, Librería, Ferretería). Agrupan a las categorías y aparecen en el menú superior de la Tienda Web y en la Caja POS.
             </p>
           </div>
-          <Button onClick={abrirNueva}>+ Nueva Unidad de Negocio</Button>
+          <Button onClick={abrirNueva}>+ Nueva Área de Tienda</Button>
         </div>
 
         <table className="data-table">
           <thead>
             <tr>
-              <th>Unidad de Negocio</th>
+              <th>Área de Tienda</th>
               <th>Categorías Agrupadas</th>
               <th>Estado</th>
               <th>Acciones</th>
             </tr>
           </thead>
           <tbody>
-            {unidades.map((u) => (
+            {areas.map((u) => (
               <tr key={u.id}>
                 <td><strong>{u.nombre}</strong></td>
                 <td>{u.categorias_count ?? 0} categorías</td>
@@ -115,23 +115,23 @@ export function SectionsPage() {
 
       <Modal
         open={modalOpen}
-        title={editingId ? 'Modificar Unidad de Negocio' : 'Registrar Nueva Unidad de Negocio'}
+        title={editingId ? 'Modificar Área de Tienda' : 'Registrar Nueva Área de Tienda'}
         onClose={() => setModalOpen(false)}
       >
         <form onSubmit={guardar} style={{ display: 'grid', gap: '0.85rem' }}>
           <Input
-            label="Nombre de la Unidad de Negocio *"
-            placeholder="Ej: Ferretería, Panadería, Mascotas, Limpieza..."
+            label="Nombre del Área de Tienda *"
+            placeholder="Ej: Heladería, Ferretería, Panadería, Mascotas..."
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
             required
           />
           <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
-            Al crearla, aparecerá en el header de la página web, en el selector de Unidad de Negocio al crear categorías y en la Caja POS.
+            Esta área se guardará de forma independiente en la tabla <strong>unidades_negocio</strong> (sin crear categorías automáticas). Luego podrás crear sus categorías en el módulo <strong>Categorías</strong>.
           </p>
           <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end' }}>
             <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>Cancelar</Button>
-            <Button type="submit">{editingId ? 'Guardar Cambios' : 'Crear Unidad de Negocio'}</Button>
+            <Button type="submit">{editingId ? 'Guardar Cambios' : 'Crear Área de Tienda'}</Button>
           </div>
         </form>
       </Modal>

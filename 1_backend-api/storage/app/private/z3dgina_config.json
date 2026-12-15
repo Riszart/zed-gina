@@ -1,0 +1,97 @@
+{
+    "empresa": {
+        "tiene_ruc": true,
+        "nombre_comercial": "ZED-GINA",
+        "razon_social": "ZED-GINA — Tu Bodega de Confianza",
+        "ruc": "20601234567",
+        "direccion": "Comunidad Urbana Autogestionaria de Huaycán, Ate Vitarte, Lima, Perú",
+        "telefono": "987 654 321",
+        "whatsapp": "987 654 321",
+        "correo": "contacto@zedgina.pe",
+        "horario": "Lunes a Domingo de 06:00 a.m. a 10:00 p.m.",
+        "mensaje_pie": "ZED-GINA — Calidad, confianza y buenos precios todos los días para tu hogar.",
+        "redes_sociales": [
+            {
+                "id": 1,
+                "plataforma": "facebook",
+                "nombre": "Facebook",
+                "url": "https:\/\/www.facebook.com",
+                "activo": true
+            },
+            {
+                "id": 2,
+                "plataforma": "instagram",
+                "nombre": "Instagram",
+                "url": "https:\/\/www.instagram.com",
+                "activo": true
+            },
+            {
+                "id": 3,
+                "plataforma": "tiktok",
+                "nombre": "TikTok",
+                "url": "https:\/\/www.tiktok.com",
+                "activo": true
+            },
+            {
+                "id": 4,
+                "plataforma": "youtube",
+                "nombre": "YouTube",
+                "url": "https:\/\/www.youtube.com",
+                "activo": true
+            }
+        ]
+    },
+    "pedidos_web_habilitados": true,
+    "envios_domicilio_habilitados": true,
+    "mensaje_pedidos_deshabilitados": "Los pedidos y envíos online no se encuentran disponibles en estos momentos. Te esperamos en nuestro local.",
+    "mensaje_envios_deshabilitados": "El envío a domicilio no está disponible en estos momentos. Puedes realizar tu pedido online para recojo rápido en tienda.",
+    "twa": {
+        "url_web_https": "https:\/\/zedgina.pe",
+        "url_pos_https": "https:\/\/pos.zedgina.pe",
+        "url_api_https": "https:\/\/api.zedgina.pe",
+        "package_web": "com.zedgina.tienda",
+        "package_pos": "com.zedgina.smartpos",
+        "sha256_fingerprint": "REEMPLAZAR_CON_HUELLA_SHA256_DEL_KEYSTORE_ANDROID"
+    },
+    "carrusel_inicio": [
+        {
+            "id": 1,
+            "etiqueta": "ZED-GINA · TU BODEGA DE CONFIANZA",
+            "titulo": "Compra tus abarrotes, bebidas y útiles sin hacer cola",
+            "subtitulo": "Explora nuestro catálogo actualizado, aprovecha las ofertas del día y recoge tu pedido en tienda.",
+            "texto_boton": "Ver Catálogo Completo",
+            "enlace_unidad": "Todos",
+            "tipo_fondo": "DEGRADADO_LINEAL",
+            "color_fondo": "#047857",
+            "color_fondo_2": "#10b981",
+            "imagen_fondo": null,
+            "activo": true
+        },
+        {
+            "id": 2,
+            "etiqueta": "CAMPAÑA Y LIQUIDACIONES",
+            "titulo": "Aprovecha las Ofertas Especiales de la Semana",
+            "subtitulo": "Descuentos directos en abarrotes, lácteos, bebidas y productos seleccionados.",
+            "texto_boton": "Ver Ofertas del Día",
+            "enlace_unidad": "Ofertas",
+            "tipo_fondo": "DEGRADADO_LINEAL",
+            "color_fondo": "#065f46",
+            "color_fondo_2": "#d97706",
+            "imagen_fondo": null,
+            "activo": true
+        },
+        {
+            "id": 3,
+            "etiqueta": "FERRETERÍA, LIBRERÍA Y MÁS",
+            "titulo": "Todo lo que necesitas en un solo lugar",
+            "subtitulo": "Encuentra productos de minimarket, licorería, librería, ferretería y más.",
+            "texto_boton": "Explorar Tienda",
+            "enlace_unidad": "Todos",
+            "tipo_fondo": "DEGRADADO_RADIAL",
+            "color_fondo": "#059669",
+            "color_fondo_2": "#064e3b",
+            "imagen_fondo": null,
+            "activo": true
+        }
+    ]
+}

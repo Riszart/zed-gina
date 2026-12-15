@@ -3,12 +3,10 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Models\Categoria;
 use App\Models\LogAuditoria;
 use App\Models\UnidadNegocio;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class UnidadNegocioController extends Controller
 {
@@ -29,36 +27,25 @@ class UnidadNegocioController extends Controller
 
         $nombre = trim($data['nombre']);
 
-        $unidad = DB::transaction(function () use ($nombre, $request) {
-            $u = UnidadNegocio::create([
-                'nombre' => $nombre,
-                'activo' => true,
-            ]);
+        // Solo crea el registro en la tabla `unidades_negocio` (Secciones / Áreas),
+        // SIN crear registros automáticos en `categorias`.
+        $unidad = UnidadNegocio::create([
+            'nombre' => $nombre,
+            'activo' => true,
+        ]);
 
-            // Crea automáticamente una categoría base para poder asignar productos de inmediato
-            if (!Categoria::where('nombre', $nombre)->exists()) {
-                Categoria::create([
-                    'unidad_negocio_id' => $u->id,
-                    'nombre' => $nombre,
-                    'activo' => true,
-                ]);
-            }
+        LogAuditoria::registrar(
+            idUsuario: $request->user()->id,
+            tabla: 'unidades_negocio',
+            idRegistro: $unidad->id,
+            accion: 'INSERT',
+            campo: null,
+            valorAnterior: null,
+            valorNuevo: ['nombre' => $unidad->nombre, 'activo' => true],
+            descripcion: "Nueva Área / Sección creada: {$unidad->nombre}"
+        );
 
-            LogAuditoria::registrar(
-                idUsuario: $request->user()->id,
-                tabla: 'unidades_negocio',
-                idRegistro: $u->id,
-                accion: 'INSERT',
-                campo: null,
-                valorAnterior: null,
-                valorNuevo: ['nombre' => $u->nombre, 'activo' => true],
-                descripcion: "Nueva sección creada: {$u->nombre} (sincronizada en Caja y Web)"
-            );
-
-            return $u->loadCount('categorias');
-        });
-
-        return response()->json(['ok' => true, 'data' => $unidad], 201);
+        return response()->json(['ok' => true, 'data' => $unidad->loadCount('categorias')], 201);
     }
 
     public function update(Request $request, int $id): JsonResponse
@@ -80,7 +67,7 @@ class UnidadNegocioController extends Controller
             campo: 'nombre',
             valorAnterior: ['nombre' => $ant],
             valorNuevo: ['nombre' => $unidad->nombre],
-            descripcion: "Sección renombrada de {$ant} a {$unidad->nombre}"
+            descripcion: "Área / Sección renombrada de {$ant} a {$unidad->nombre}"
         );
 
         return response()->json(['ok' => true, 'data' => $unidad->loadCount('categorias')]);
@@ -101,7 +88,7 @@ class UnidadNegocioController extends Controller
             campo: 'activo',
             valorAnterior: ['activo' => $ant],
             valorNuevo: ['activo' => $unidad->activo],
-            descripcion: "Estado de sección {$unidad->nombre} actualizado"
+            descripcion: "Estado de Área / Sección {$unidad->nombre} actualizado"
         );
 
         return response()->json(['ok' => true, 'data' => $unidad->loadCount('categorias')]);

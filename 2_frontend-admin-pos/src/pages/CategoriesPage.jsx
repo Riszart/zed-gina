@@ -86,7 +86,7 @@ export function CategoriesPage() {
           <div>
             <h3>Categorías de Productos ({categorias.length})</h3>
             <p style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)' }}>
-              Crea y organiza categorías para clasificar grandes cantidades de productos en el POS y en la Tienda Web.
+              Agrupa tus productos en categorías dentro de cada Área de Tienda (Minimarket, Licorería, Ferretería, etc.).
             </p>
           </div>
           <Button onClick={abrirNueva}>+ Nueva Categoría</Button>
@@ -96,7 +96,7 @@ export function CategoriesPage() {
           <thead>
             <tr>
               <th>Categoría</th>
-              <th>Unidad de Negocio</th>
+              <th>Área de Tienda</th>
               <th>Productos Asignados</th>
               <th>Estado</th>
               <th>Acciones</th>
@@ -132,7 +132,7 @@ export function CategoriesPage() {
       >
         <form onSubmit={guardar} style={{ display: 'grid', gap: '0.85rem' }}>
           <div className="field-group">
-            <label className="field-label">Unidad de Negocio *</label>
+            <label className="field-label">Área de Tienda *</label>
             <select
               className="field-input"
               value={form.unidad_negocio_id}
