@@ -1,0 +1,486 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Hero Banner estilo Mercado Libre (degradado verde tienda local)
+.ml-hero {
+  background: linear-gradient(120deg, $z3-green-dark 0%, $z3-green 58%, $z3-green-mid 100%);
+  color: #fff;
+  padding: 2rem 1rem 2.8rem;
+  margin-bottom: 0;
+
+  &__inner {
+    @include container;
+    @include flex-between(1.5rem);
+    flex-wrap: wrap;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    background: $z3-gold;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.6px;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  &__title {
+    font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.18;
+    margin-bottom: 0.45rem;
+  }
+
+  &__desc {
+    font-size: 0.94rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 560px;
+  }
+
+  &__cta {
+    background: $z3-gold;
+    color: #ffffff;
+    border: none;
+    border-radius: $radius-sm;
+    padding: 0.78rem 1.4rem;
+    font-weight: 800;
+    font-size: 0.94rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
+    transition: background 0.15s ease, transform 0.12s ease;
+
+    &:hover {
+      background: $z3-gold-dark;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// Tira de 4 tarjetas de beneficios flotantes estilo Mercado Libre
+.ml-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__item {
+    @include ml-card(1rem);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  &__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: $z3-green-soft;
+    color: $z3-green;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: $ml-text;
+  }
+
+  &__sub {
+    font-size: 0.76rem;
+    color: $ml-muted;
+  }
+}
+
+// Sección Ofertas del Día
+.ml-offers-box {
+  @include ml-card(1.2rem);
+  margin-bottom: 1.5rem;
+  border-top: 3px solid $z3-gold;
+
+  &__head {
+    @include flex-between();
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: $ml-text;
+    }
+
+    span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: $z3-green-soft-text;
+      background: $z3-green-soft;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+  }
+
+  &__strip {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  &__card {
+    min-width: 220px;
+    border: 1px solid $ml-border;
+    border-radius: $radius-sm;
+    padding: 0.75rem;
+    background: $ml-bg;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__tag {
+    align-self: flex-start;
+    font-size: 0.68rem;
+    font-weight: 800;
+    background: $z3-gold-soft;
+    color: $z3-gold-dark;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+  }
+
+  &__price {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: $z3-green-dark;
+  }
+}
+
+// Barra de filtros y ordenamiento estilo Mercado Libre
+.ml-toolbar {
+  @include ml-card(0.85rem 1rem);
+  margin-bottom: 1.15rem;
+  @include flex-between();
+  flex-wrap: wrap;
+
+  &__count {
+    font-size: 0.9rem;
+    color: $ml-muted;
+
+    strong {
+      color: $ml-text;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  &__select {
+    padding: 0.45rem 0.75rem;
+    border: 1px solid $ml-border;
+    border-radius: $radius-sm;
+    background: $ml-surface;
+    font-size: 0.86rem;
+    color: $ml-text;
+  }
+}
+
+// Grilla de productos estilo Mercado Libre
+.ml-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 1rem;
+}
+
+.ml-product-card {
+  @include ml-card(0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+  border: 1px solid transparent;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+    transform: translateY(-2px);
+    border-color: $ml-border;
+  }
+
+  &__media {
+    height: 165px;
+    max-height: 165px;
+    width: 100%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: $z3-green-soft;
+    border-bottom: 1px solid $ml-border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    cursor: pointer;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__offer-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: $z3-green;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  &__body {
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+  }
+
+  &__cat {
+    font-size: 0.73rem;
+    color: $ml-muted;
+    font-weight: 600;
+  }
+
+  &__title {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: $ml-text;
+    line-height: 1.3;
+    min-height: 2.4em;
+    cursor: pointer;
+
+    &:hover {
+      color: $z3-green;
+    }
+  }
+
+  &__old-price {
+    font-size: 0.78rem;
+    color: $ml-muted;
+    text-decoration: line-through;
+  }
+
+  &__price-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  &__price {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $ml-text;
+  }
+
+  &__discount {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: $ml-success;
+  }
+
+  &__shipping {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: $ml-success;
+  }
+
+  &__packs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.25rem;
+  }
+
+  &__pack-pill {
+    font-size: 0.73rem;
+    font-weight: 700;
+    background: $z3-green-soft;
+    color: $z3-green-soft-text;
+    border: 1px solid rgba(5, 150, 105, 0.35);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background: $z3-green;
+      color: #ffffff;
+      border-color: $z3-green;
+    }
+  }
+
+  &__actions {
+    padding: 0 0.9rem 0.9rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.45rem;
+  }
+
+  &__add-btn {
+    background: $z3-gold;
+    color: #fff;
+    border: none;
+    border-radius: $radius-sm;
+    padding: 0.62rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255, 107, 0, 0.28);
+    transition: background 0.15s ease, transform 0.12s ease;
+
+    &:hover:not(:disabled) {
+      background: $z3-gold-dark;
+      transform: translateY(-1px);
+    }
+  }
+
+  &__detail-btn {
+    background: $z3-green-soft;
+    color: $z3-green-soft-text;
+    border: 1px solid rgba(5, 150, 105, 0.3);
+    border-radius: $radius-sm;
+    padding: 0.58rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background: $z3-green;
+      color: #ffffff;
+    }
+  }
+}
+
+// Modal de detalle de producto estilo Mercado Libre
+.ml-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.ml-detail-modal {
+  background: $ml-surface;
+  border-radius: $radius-lg;
+  max-width: 720px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+
+    @media (max-width: 680px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__media {
+    background: $z3-green-soft;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    height: 280px;
+    max-height: 280px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__info {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+}
+
+
+// Sección Explora por Categorías
+.ml-categories-section {
+  @include ml-card(1.15rem);
+  margin-bottom: 1.5rem;
+
+  &__head {
+    @include flex-between();
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+
+    h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: $ml-text;
+    }
+
+    span {
+      font-size: 0.8rem;
+      color: $ml-muted;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  &__pill {
+    padding: 0.48rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid $ml-border;
+    background: $ml-bg;
+    color: $ml-text;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover,
+    &.is-active {
+      background: $z3-gold;
+      color: #fff;
+      border-color: $z3-gold;
+    }
+  }
+}

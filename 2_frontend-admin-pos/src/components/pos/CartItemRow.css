@@ -1,0 +1,10 @@
+.cart-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.cart-row-name { font-weight: 600; font-size: 0.9rem; }
+.cart-row-sub { font-size: 0.78rem; color: var(--color-text-muted); }

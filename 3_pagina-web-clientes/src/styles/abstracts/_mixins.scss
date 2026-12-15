@@ -1,0 +1,41 @@
+@use 'variables' as *;
+
+@mixin container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@mixin flex-between($gap: 0.75rem) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap;
+}
+
+@mixin ml-card($padding: 1rem) {
+  background: $ml-surface;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+  padding: $padding;
+}
+
+@mixin btn-primary {
+  background: $z3-green;
+  color: #fff;
+  border: none;
+  border-radius: $radius-sm;
+  padding: 0.65rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: $z3-green-dark;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}

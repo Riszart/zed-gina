@@ -1,0 +1,63 @@
+:root {
+  /* Colores oficiales Minimarket Z3dGina (Modo Claro) */
+  --color-primary: #2d5a27;
+  --color-primary-dark: #1e3f1a;
+  --color-primary-mid: #3a7233;
+  --color-primary-light: #e8f3e6;
+  --color-accent-text: #1e3f1a;
+  --color-sidebar-bg: #1e3f1a;
+  --color-gold: #e09f1f;
+  --color-gold-bg: #fef6e4;
+
+  --color-danger: #c62828;
+  --color-danger-bg: #fdecea;
+  --color-warning: #b45309;
+  --color-warning-bg: #fef3c7;
+  --color-success: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-info-text: #1e3f1a;
+  --color-info-bg: #e8f3e6;
+
+  --color-bg: #f3f5f1;
+  --color-surface: #ffffff;
+  --color-border: #dce2d8;
+  --color-text: #1b2319;
+  --color-text-muted: #5c6658;
+
+  --sidebar-width: 264px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(27, 35, 25, 0.06);
+  --shadow-md: 0 6px 18px rgba(27, 35, 25, 0.1);
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Consolas', 'Courier New', monospace;
+}
+
+[data-theme="dark"] {
+  --color-primary: #16a34a;
+  --color-primary-dark: #142918;
+  --color-primary-mid: #22c55e;
+  --color-primary-light: #1a3322;
+  --color-accent-text: #86efac;
+  --color-sidebar-bg: #0f1f13;
+  --color-gold: #f59e0b;
+  --color-gold-bg: #2e2410;
+
+  --color-danger: #ef4444;
+  --color-danger-bg: #3b1818;
+  --color-warning: #fbbf24;
+  --color-warning-bg: #332710;
+  --color-success: #4ade80;
+  --color-success-bg: #143620;
+  --color-info-text: #93f5b5;
+  --color-info-bg: #183624;
+
+  --color-bg: #0e1411;
+  --color-surface: #17201b;
+  --color-border: #2c3b32;
+  --color-text: #f0f5f1;
+  --color-text-muted: #a3b5a8;
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.55);
+}

@@ -1,0 +1,77 @@
+# Configuración Nginx con SSL (Let's Encrypt / Certbot) para ZED-GINA SmartPOS & Web + TWA
+# 1. Tienda Web Online (https://zedgina.pe)
+server {
+    listen 443 ssl http2;
+    server_name zedgina.pe www.zedgina.pe;
+
+    ssl_certificate /etc/letsencrypt/live/zedgina.pe/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/zedgina.pe/privkey.pem;
+
+    root /var/www/z3dgina-ecosistema/3_pagina-web-clientes/dist;
+    index index.html;
+
+    location ^~ /.well-known/ {
+        default_type application/json;
+        try_files $uri =404;
+    }
+
+    location = /sw.js {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+# 2. Sistema POS y Administración (https://pos.zedgina.pe)
+server {
+    listen 443 ssl http2;
+    server_name pos.zedgina.pe;
+
+    ssl_certificate /etc/letsencrypt/live/pos.zedgina.pe/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/pos.zedgina.pe/privkey.pem;
+
+    root /var/www/z3dgina-ecosistema/2_frontend-admin-pos/dist;
+    index index.html;
+
+    location ^~ /.well-known/ {
+        default_type application/json;
+        try_files $uri =404;
+    }
+
+    location = /sw.js {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+# 3. Backend API Laravel 13 (https://api.zedgina.pe)
+server {
+    listen 443 ssl http2;
+    server_name api.zedgina.pe;
+
+    ssl_certificate /etc/letsencrypt/live/api.zedgina.pe/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api.zedgina.pe/privkey.pem;
+
+    root /var/www/z3dgina-ecosistema/1_backend-api/public;
+    index index.php;
+
+    client_max_body_size 10M;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+        fastcgi_param HTTPS on;
+    }
+}

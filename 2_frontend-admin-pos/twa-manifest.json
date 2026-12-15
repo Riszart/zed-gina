@@ -1,0 +1,37 @@
+{
+  "packageId": "com.zedgina.smartpos",
+  "host": "pos.zedgina.pe",
+  "name": "ZED-GINA SmartPOS",
+  "launcherName": "ZED-GINA POS",
+  "display": "standalone",
+  "themeColor": "#1E3F1A",
+  "themeColorDark": "#0F1F13",
+  "navigationColor": "#0F1F13",
+  "navigationColorDark": "#0F1F13",
+  "backgroundColor": "#0F1F13",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://pos.zedgina.pe/icons/icon-512.png",
+  "maskableIconUrl": "https://pos.zedgina.pe/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android-pos.keystore",
+    "alias": "zedgina_pos"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://pos.zedgina.pe/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://pos.zedgina.pe/",
+  "minSdkVersion": 21,
+  "orientation": "any"
+}

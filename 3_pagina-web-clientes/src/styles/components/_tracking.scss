@@ -1,0 +1,94 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.tracking-search {
+  max-width: 680px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  gap: 0.5rem;
+
+  input {
+    flex: 1;
+    padding: 0.72rem 1rem;
+    border: 1px solid $ml-border;
+    border-radius: $radius-sm;
+    background: $ml-surface;
+    color: $ml-text;
+  }
+
+  button {
+    @include btn-primary;
+    padding: 0.7rem 1.4rem;
+  }
+}
+
+.order-status-card {
+  @include ml-card(1.5rem);
+  max-width: 680px;
+  margin: 0 auto;
+
+  &__head {
+    @include flex-between();
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid $ml-border;
+  }
+
+  &__code {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: $z3-green-dark;
+  }
+
+  &__pill {
+    background: $z3-green-soft;
+    color: $z3-green-dark;
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+
+  &__step {
+    text-align: center;
+    padding: 0.65rem 0.4rem;
+    border-radius: $radius-sm;
+    background: #f0f2ee;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: $ml-muted;
+
+    &.is-done {
+      background: $z3-green;
+      color: #fff;
+    }
+  }
+
+  &__alert {
+    margin-top: 0.85rem;
+    padding: 0.85rem;
+    border-radius: $radius-sm;
+    background: #fdecea;
+    color: $ml-danger;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  &__ok {
+    margin-top: 0.85rem;
+    padding: 0.85rem;
+    border-radius: $radius-sm;
+    background: #e6f7ed;
+    color: $z3-green-dark;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+}

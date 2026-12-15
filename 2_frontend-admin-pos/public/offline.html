@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZED-GINA — Sin Conexión</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0f1f13;
+        color: #f0f5f1;
+        text-align: center;
+        padding: 1.5rem;
+      }
+      .box {
+        max-width: 420px;
+        background: #17201b;
+        border: 2px solid #e09f1f;
+        border-radius: 14px;
+        padding: 2rem 1.5rem;
+      }
+      img { max-width: 210px; border-radius: 8px; margin-bottom: 1rem; }
+      h1 { font-size: 1.25rem; margin: 0 0 0.5rem; color: #fbbf24; }
+      p { font-size: 0.9rem; color: #cbd5e1; line-height: 1.5; }
+      button {
+        margin-top: 1rem;
+        background: #059669;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 0.7rem 1.4rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <img src="/logo-zedgina.png" alt="ZED-GINA" />
+      <h1>Sin conexión a internet</h1>
+      <p>Verifica tu conexión Wi-Fi o datos móviles e intenta volver a cargar ZED-GINA.</p>
+      <button onclick="window.location.reload()">Reintentar conexión</button>
+    </div>
+  </body>
+</html>
