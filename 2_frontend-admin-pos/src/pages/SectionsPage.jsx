@@ -101,11 +101,12 @@ export function SectionsPage() {
                     {u.activo ? 'Activa' : 'Baja'}
                   </Badge>
                 </td>
-                <td style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-                  <Button variant="secondary" onClick={() => abrirEditar(u)}>✏️ Editar</Button>
-                  <Button variant={u.activo ? 'danger' : 'primary'} onClick={() => toggleActivo(u.id)}>
+                <td style={{ whiteSpace: "nowrap" }}><div className="table-actions-row">
+                  <Button variant="secondary" className="btn-compact" onClick={() => abrirEditar(u)}>✏️ Editar</Button>
+                  <Button className="btn-compact" variant={u.activo ? 'danger' : 'primary'} onClick={() => toggleActivo(u.id)}>
                     {u.activo ? 'Baja' : 'Activar'}
                   </Button>
+                  </div>
                 </td>
               </tr>
             ))}

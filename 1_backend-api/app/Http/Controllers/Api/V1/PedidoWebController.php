@@ -23,7 +23,6 @@ class PedidoWebController extends Controller
         $productos = Producto::with(['categoria.unidadNegocio', 'presentaciones', 'ofertasVigentes'])
             ->where('activo', true)
             ->where('visible_web', true)
-            ->where('stock', '>', 0)
             ->orderBy('nombre')
             ->get();
 
@@ -31,7 +30,7 @@ class PedidoWebController extends Controller
             ->where('activo', true)
             ->whereDate('fecha_inicio', '<=', $hoy)
             ->whereDate('fecha_fin', '>=', $hoy)
-            ->whereHas('producto', fn ($q) => $q->where('activo', true)->where('visible_web', true)->where('stock', '>', 0))
+            ->whereHas('producto', fn ($q) => $q->where('activo', true)->where('visible_web', true))
             ->get();
 
         $unidades = UnidadNegocio::where('activo', true)->get();

@@ -113,11 +113,12 @@ export function CategoriesPage() {
                     {c.activo ? 'Activa' : 'Baja'}
                   </Badge>
                 </td>
-                <td style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-                  <Button variant="secondary" onClick={() => abrirEditar(c)}>✏️ Editar</Button>
-                  <Button variant={c.activo ? 'danger' : 'primary'} onClick={() => toggleActivo(c.id)}>
+                <td style={{ whiteSpace: "nowrap" }}><div className="table-actions-row">
+                  <Button variant="secondary" className="btn-compact" onClick={() => abrirEditar(c)}>✏️ Editar</Button>
+                  <Button className="btn-compact" variant={c.activo ? 'danger' : 'primary'} onClick={() => toggleActivo(c.id)}>
                     {c.activo ? 'Baja' : 'Activar'}
                   </Button>
+                  </div>
                 </td>
               </tr>
             ))}

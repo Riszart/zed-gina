@@ -105,11 +105,12 @@ export function SuppliersPage() {
                 <td><Badge tone="info">{p.canal_pedido}</Badge></td>
                 <td>{p.dia_visita_reparto || '—'}</td>
                 <td><Badge tone={p.activo ? 'success' : 'danger'}>{p.activo ? 'Activo' : 'Baja'}</Badge></td>
-                <td style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-                  <Button variant="secondary" onClick={() => abrirEditar(p)}>✏️ Editar</Button>
-                  <Button variant={p.activo ? 'danger' : 'primary'} onClick={() => toggleProveedor(p.id)}>
+                <td style={{ whiteSpace: "nowrap" }}><div className="table-actions-row">
+                  <Button variant="secondary" className="btn-compact" onClick={() => abrirEditar(p)}>✏️ Editar</Button>
+                  <Button className="btn-compact" variant={p.activo ? 'danger' : 'primary'} onClick={() => toggleProveedor(p.id)}>
                     {p.activo ? 'Baja' : 'Activar'}
                   </Button>
+                  </div>
                 </td>
               </tr>
             ))}

@@ -152,32 +152,42 @@ export function StorefrontPage({
                   S/ {Number(inspected.ofertas_vigentes?.[0]?.precio_oferta || inspected.precio_venta).toFixed(2)}{' '}
                   <small style={{ fontSize: '0.8rem', fontWeight: 500 }}>/ {inspected.tipo_unidad}</small>
                 </div>
-                <p style={{ fontSize: '0.86rem', color: 'var(--web-success)', fontWeight: 700 }}>
-                  Stock disponible en tienda: {Number(inspected.stock).toFixed(inspected.tipo_unidad === 'Kilogramo' ? 3 : 0)}
-                </p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <label style={{ fontSize: '0.86rem', fontWeight: 600 }}>Cantidad:</label>
-                  <input
-                    type="number"
-                    min={inspected.tipo_unidad === 'Kilogramo' ? '0.25' : '1'}
-                    step={inspected.tipo_unidad === 'Kilogramo' ? '0.25' : '1'}
-                    value={detailQty}
-                    onChange={(e) => setDetailQty(Number(e.target.value) || 1)}
-                    className="checkout-form__input"
-                    style={{ width: '95px' }}
-                  />
-                </div>
+                {Number(inspected.stock) <= 0 ? (
+                  <p style={{ fontSize: '0.88rem', color: 'var(--web-danger)', fontWeight: 800 }}>
+                    🚫 Producto agotado temporalmente
+                  </p>
+                ) : (
+                  <>
+                    <p style={{ fontSize: '0.86rem', color: 'var(--web-success)', fontWeight: 700 }}>
+                      ✓ Disponible para recojo o entrega
+                    </p>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                      <label style={{ fontSize: '0.86rem', fontWeight: 600 }}>Cantidad:</label>
+                      <input
+                        type="number"
+                        min={inspected.tipo_unidad === 'Kilogramo' ? '0.25' : '1'}
+                        step={inspected.tipo_unidad === 'Kilogramo' ? '0.25' : '1'}
+                        value={detailQty}
+                        onChange={(e) => setDetailQty(Number(e.target.value) || 1)}
+                        className="checkout-form__input"
+                        style={{ width: '95px' }}
+                      />
+                    </div>
+                  </>
+                )}
                 <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.4rem' }}>
                   <button
                     type="button"
                     className="ml-product-card__add-btn"
                     style={{ flex: 1 }}
+                    disabled={Number(inspected.stock) <= 0}
                     onClick={() => {
+                      if (Number(inspected.stock) <= 0) return;
                       onAddItem(inspected, null, detailQty);
                       setInspected(null);
                     }}
                   >
-                    Agregar al carrito
+                    {Number(inspected.stock) <= 0 ? '🚫 Producto Agotado' : 'Agregar al carrito'}
                   </button>
                   <button
                     type="button"

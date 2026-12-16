@@ -459,27 +459,45 @@ export function PosTerminalPage({ onExitPos }) {
               {filteredProducts.map((p) => {
                 const oferta = p.ofertas_vigentes?.[0];
                 const precio = oferta ? Math.min(Number(p.precio_venta), Number(oferta.precio_oferta)) : Number(p.precio_venta);
+                const stockNum = Number(p.stock ?? 0);
+                const stockMin = Number(p.stock_minimo ?? 0);
+                const sinStock = stockNum <= 0;
+                const stockBajo = !sinStock && stockNum <= stockMin;
+                const unidadTxt = p.tipo_unidad === 'Kilogramo' ? 'kg' : 'u.';
+                const stockFmt = stockNum.toFixed(p.tipo_unidad === 'Kilogramo' ? 2 : 0);
+
                 return (
                   <div
                     key={p.id}
-                    className="pos-product-tile"
-                    onClick={() => Number(p.stock) > 0 && handleAddProduct(p, null)}
+                    className={`pos-product-tile ${sinStock ? 'is-out' : stockBajo ? 'is-low' : ''}`}
+                    onClick={() => !sinStock && handleAddProduct(p, null)}
+                    title={sinStock ? 'Producto sin stock' : stockBajo ? 'Aviso: Stock bajo' : p.nombre}
                   >
                     <div>
                       <div className="pos-product-top">
-                        {oferta && <span className="pos-offer-pill">OFERTA</span>}
+                        {sinStock ? (
+                          <span className="pos-stock-pill out">SIN STOCK</span>
+                        ) : stockBajo ? (
+                          <span className="pos-stock-pill low">STOCK BAJO</span>
+                        ) : (
+                          <span className="pos-stock-pill ok">DISPONIBLE</span>
+                        )}
+                        {oferta && !sinStock && <span className="pos-offer-pill">OFERTA</span>}
                         <span className="pos-price-tag">S/ {precio.toFixed(2)}</span>
                         {p.imagen_url ? (
-                          <img src={p.imagen_url} alt={p.nombre} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <img src={p.imagen_url} alt={p.nombre} />
                         ) : (
                           <span>{getEmoji(p.categoria?.nombre)}</span>
                         )}
                       </div>
                       <div className="pos-product-info">
                         <div className="pos-product-name">{p.nombre}</div>
-                        <div className="pos-product-stock">
-                          Stock: <strong>{Number(p.stock).toFixed(p.tipo_unidad === 'Kilogramo' ? 2 : 0)}</strong>{' '}
-                          {p.tipo_unidad === 'Kilogramo' ? 'kg' : 'u.'}
+                        <div className={`pos-product-stock ${sinStock ? 'out' : stockBajo ? 'low' : 'ok'}`}>
+                          {sinStock
+                            ? 'Sin stock (0)'
+                            : stockBajo
+                            ? `Bajo stock: ${stockFmt} ${unidadTxt}`
+                            : `Stock: ${stockFmt} ${unidadTxt}`}
                         </div>
                       </div>
                     </div>
@@ -490,7 +508,8 @@ export function PosTerminalPage({ onExitPos }) {
                             key={pres.id}
                             type="button"
                             className="pos-pack-btn"
-                            onClick={() => handleAddProduct(p, pres)}
+                            disabled={sinStock}
+                            onClick={() => !sinStock && handleAddProduct(p, pres)}
                           >
                             {pres.nombre_presentacion} (S/ {Number(pres.precio_venta).toFixed(2)})
                           </button>

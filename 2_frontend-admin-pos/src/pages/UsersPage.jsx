@@ -106,11 +106,12 @@ export function UsersPage() {
                 <td><Badge tone={u.rol === 'Dueno' ? 'info' : u.rol === 'Administrador' ? 'warning' : 'success'}>{u.rol}</Badge></td>
                 <td>{u.rol === 'Cajero' ? 'PIN Cifrado' : 'Contraseña'}</td>
                 <td><Badge tone={u.activo ? 'success' : 'danger'}>{u.activo ? 'Activo' : 'Baja Lógica'}</Badge></td>
-                <td style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-                  <Button variant="secondary" onClick={() => abrirEditar(u)}>✏️ Editar</Button>
-                  <Button variant={u.activo ? 'danger' : 'primary'} onClick={() => toggleUsuario(u.id)}>
+                <td style={{ whiteSpace: "nowrap" }}><div className="table-actions-row">
+                  <Button variant="secondary" className="btn-compact" onClick={() => abrirEditar(u)}>✏️ Editar</Button>
+                  <Button className="btn-compact" variant={u.activo ? 'danger' : 'primary'} onClick={() => toggleUsuario(u.id)}>
                     {u.activo ? 'Dar de Baja' : 'Reactivar'}
                   </Button>
+                  </div>
                 </td>
               </tr>
             ))}

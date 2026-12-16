@@ -1,9 +1,10 @@
 @use 'variables' as *;
 
 @mixin container {
-  max-width: 1200px;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 1.5rem;
 }
 
 @mixin flex-between($gap: 0.75rem) {

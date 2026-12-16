@@ -179,7 +179,7 @@
 
 .main-content {
   padding: 1.25rem 1.4rem 2.5rem;
-  max-width: 1440px;
+  max-width: none;
   width: 100%;
 }
 
@@ -352,4 +352,20 @@
   border-radius: var(--radius-lg);
   padding: 1.85rem;
   box-shadow: var(--shadow-md);
+}
+
+/* Compact buttons & single-line horizontal table rows */
+.btn-compact {
+  padding: 0.3rem 0.62rem !important;
+  font-size: 0.78rem !important;
+  line-height: 1.15 !important;
+  white-space: nowrap;
+}
+
+.table-actions-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }

@@ -4,6 +4,7 @@ export function useWebCart() {
   const [items, setItems] = useState([]);
 
   const addItem = (producto, presentacion = null, qty = 1) => {
+    if (Number(producto?.stock ?? 0) <= 0) return;
     const key = `${producto.id}-${presentacion ? presentacion.id : 'base'}`;
     const oferta = !presentacion ? producto.ofertas_vigentes?.[0] : null;
     const basePrice = presentacion ? Number(presentacion.precio_venta) : Number(producto.precio_venta);

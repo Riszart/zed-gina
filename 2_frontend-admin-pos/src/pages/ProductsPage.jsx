@@ -188,7 +188,7 @@ export function ProductsPage() {
           </div>
         </div>
 
-        <table className="data-table">
+        <div style={{ overflowX: "auto", width: "100%" }}><table className="data-table">
           <thead>
             <tr>
               <th>Imagen</th>
@@ -206,63 +206,83 @@ export function ProductsPage() {
           <tbody>
             {filtrados.map((p) => (
               <tr key={p.id}>
-                <td>
+                <td style={{ width: '54px' }}>
                   {p.imagen_url ? (
-                    <img
-                      src={p.imagen_url}
-                      alt={p.nombre}
-                      style={{ width: '44px', height: '44px', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--color-border)' }}
-                    />
+                    <div
+                      style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '6px',
+                        border: '1px solid var(--color-border)',
+                        background: 'var(--color-bg)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '3px',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <img
+                        src={p.imagen_url}
+                        alt={p.nombre}
+                        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                      />
+                    </div>
                   ) : (
                     <div
                       style={{
-                        width: '44px',
-                        height: '44px',
+                        width: '42px',
+                        height: '42px',
                         borderRadius: '6px',
                         background: 'var(--color-bg)',
+                        border: '1px solid var(--color-border)',
                         display: 'grid',
                         placeItems: 'center',
-                        fontSize: '1.2rem',
+                        fontSize: '1.15rem',
                       }}
                     >
                       📦
                     </div>
                   )}
                 </td>
-                <td>
+                <td style={{ whiteSpace: 'nowrap' }}>
                   <strong>{p.nombre}</strong>
                   {p.codigo_barras && (
-                    <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>{p.codigo_barras}</div>
+                    <span style={{ marginLeft: '0.45rem', fontSize: '0.74rem', color: 'var(--color-text-muted)' }}>
+                      [{p.codigo_barras}]
+                    </span>
                   )}
                 </td>
-                <td>{p.categoria?.nombre || '—'}</td>
-                <td>{p.tipo_unidad}</td>
-                <td>S/ {Number(p.precio_costo).toFixed(2)}</td>
-                <td><strong>S/ {Number(p.precio_venta).toFixed(2)}</strong></td>
-                <td style={{ fontSize: '0.8rem' }}>
+                <td style={{ whiteSpace: 'nowrap' }}>{p.categoria?.nombre || '—'}</td>
+                <td style={{ whiteSpace: 'nowrap' }}>{p.tipo_unidad}</td>
+                <td style={{ whiteSpace: 'nowrap' }}>S/ {Number(p.precio_costo).toFixed(2)}</td>
+                <td style={{ whiteSpace: 'nowrap' }}><strong>S/ {Number(p.precio_venta).toFixed(2)}</strong></td>
+                <td style={{ fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
                   {(p.presentaciones || []).length > 0
                     ? p.presentaciones.map((pr) => `${pr.nombre_presentacion} (S/ ${Number(pr.precio_venta).toFixed(2)})`).join(', ')
                     : '—'}
                 </td>
-                <td>
-                  <Button variant="secondary" onClick={() => toggleWeb(p)}>
+                <td style={{ whiteSpace: 'nowrap' }}>
+                  <Button variant="secondary" className="btn-compact" onClick={() => toggleWeb(p)}>
                     {p.visible_web ? '🌐 Sí' : 'Oculto'}
                   </Button>
                 </td>
-                <td>
+                <td style={{ whiteSpace: 'nowrap' }}>
                   <Badge tone={p.activo ? 'success' : 'danger'}>{p.activo ? 'Activo' : 'Baja'}</Badge>
                 </td>
-                <td style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
-                  <Button variant="secondary" onClick={() => abrirEditar(p)}>✏️ Editar</Button>
-                  <Button variant="secondary" onClick={() => agregarPresentacion(p)}>+ Pack</Button>
-                  <Button variant={p.activo ? 'danger' : 'primary'} onClick={() => toggleProducto(p.id)}>
-                    {p.activo ? 'Baja' : 'Activar'}
-                  </Button>
+                <td style={{ whiteSpace: 'nowrap' }}>
+                  <div className="table-actions-row">
+                    <Button variant="secondary" className="btn-compact" onClick={() => abrirEditar(p)}>✏️ Editar</Button>
+                    <Button variant="secondary" className="btn-compact" onClick={() => agregarPresentacion(p)}>+ Pack</Button>
+                    <Button variant={p.activo ? 'danger' : 'primary'} className="btn-compact" onClick={() => toggleProducto(p.id)}>
+                      {p.activo ? 'Baja' : 'Activar'}
+                    </Button>
+                  </div>
                 </td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       {/* Ventana Emergente para Crear o Modificar Producto */}
